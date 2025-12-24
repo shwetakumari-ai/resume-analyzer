@@ -1,22 +1,21 @@
 const resumeFile = document.getElementById("resumeFile");
-const resultCard = document.getElementById("resultCard");
 const loader = document.getElementById("loader");
 const dropArea = document.getElementById("dropArea");
 
+let uploadedFile = null;
 // Analyze button
 function analyzeResume() {
-  if (resumeFile.files.length === 0) {
+  if (!uploadedFile && resumeFile.files.length === 0) {
     alert("Please upload a resume!");
     return;
   }
 
-  loader.style.display = "block";
-  resultCard.style.display = "none";
+  loader.style.display = "flex";
 
   // Simulate analysis delay
   setTimeout(() => {
     loader.style.display = "none";
-    resultCard.style.display = "block";
+
     // open result in new tab
     window.open("result.html", "_blank");
   }, 2000);
@@ -35,9 +34,10 @@ dropArea.addEventListener("dragleave", () => {
 
 dropArea.addEventListener("drop", (e) => {
   e.preventDefault();
-  resumeFile.files = e.dataTransfer.files;
+  uploadedFile = e.dataTransfer.files[0];
   dropArea.style.borderColor = "#64748b";
 
-droppedFile = e.dataTransfer.files[0];
-  alert("File added: " + droppedFile.name);
+ if (uploadedFile){
+  alert("File added: " + uploadedFile.name);
+ }
 });
