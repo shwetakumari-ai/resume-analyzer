@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>AI Resume Analyzer</h1>
+  <p>Smart Resume Evaluation</p>
+</header>
+
+<section>
+
+  <div class="card">
+    <h2>Problem Statement</h2>
+    <p>
+      Recruiters receive hundreds of resumes for a single role. Many good
+      candidates are rejected due to poor ATS compatibility and keyword mismatch.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Our Solution</h2>
+    <p>
+      Our AI Resume Analyzer evaluates resumes using NLP techniques and compares
+      them with job descriptions to provide ATS score, skill match, and improvement suggestions.
+    </p>
+  </div>
+<!-- Key Features -->
+    <div class="card">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Resume upload (PDF/DOC)</li>
+        <li>Skill extraction and keyword matching</li>
+        <li>ATS compatibility score</li>
+        <li>Suggestions to improve resume quality</li>
+        <li>Job role-based resume comparison</li>
+      </ul>
+    </div>
+    <!-- Upload Resume -->
+  <div class="card">
+    <h2>Upload Resume</h2>
+
+    <div class="upload-box" id="dropArea">
+      <p><strong>Drag & Drop your resume here</strong></p>
+      <p>or</p>
+
+      <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+      <textarea id="jdInput" rows="4" placeholder="Paste Job Description here..."></textarea>
+
+      <button onclick="analyzeResume()">Analyze Resume</button>
+    </div>
+
+    <!-- Loading Animation -->
+    <div id="loader" class="loading" style="display:none;">
+       <div class="loader"></div>
+        <p>Analyzing your resume...</p>
+
+    </div>
+  </div>
+
+    <!-- Tech Stack -->
+    <div class="card">
+      <h2>Tech Stack</h2>
+      <ul>
+        <li>Frontend: HTML, CSS, JavaScript</li>
+        <li>Backend: Python (Flask/Django)</li>
+        <li>AI/NLP: spaCy, NLTK</li>
+        <li>Database: MongoDB / PostgreSQL</li>
+      </ul>
+    </div>
+
+    <!-- Future Scope -->
+    <div class="card">
+      <h2>Future Scope</h2>
+      <p>Integration with LinkedIn, multi-language resume support, real-time job recommendations, and interview preparation insights.</p>
+    </div>
+
+  <!-- Result Card -->
+  <div class="card" id="resultCard" style="display:none;">
+    <h2>Analysis Result</h2>
+    <p><strong>ATS Score:</strong> 78 / 100</p>
+    <p><strong>Skill Match:</strong> 65%</p>
+    <p><strong>Missing Skills:</strong> AWS, Docker</p>
+
+    <ul>
+      <li>Add quantified achievements</li>
+      <li>Improve action verbs</li>
+      <li>Optimize resume keywords</li>
+    </ul>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2025 AI Resume Analyzer | Hackathon Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
